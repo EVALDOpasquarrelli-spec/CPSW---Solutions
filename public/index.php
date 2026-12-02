@@ -3,18 +3,27 @@
 declare(strict_types=1);
 
 $root = dirname(__DIR__);
+$scriptPath = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
+$basePath = rtrim(str_replace('\\', '/', dirname($scriptPath)), '/');
 $requestedPath = parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/';
-if (PHP_SAPI === 'cli-server' && $requestedPath !== '/' && is_file(__DIR__ . $requestedPath)) return false;
+
+if ($basePath !== '' && $basePath !== '.' && ($requestedPath === $basePath || str_starts_with($requestedPath, $basePath . '/'))) {
+    $requestedPath = substr($requestedPath, strlen($basePath)) ?: '/';
+}
+
+if (PHP_SAPI === 'cli-server' && $requestedPath !== '/' && is_file(__DIR__ . $requestedPath)) {
+    return false;
+}
 
 require $root . '/app/bootstrap.php';
 
-use Lirandzu\Controllers\AdminController;
-use Lirandzu\Controllers\AuthController;
-use Lirandzu\Controllers\CustomerController;
-use Lirandzu\Controllers\ProviderController;
-use Lirandzu\Controllers\PublicController;
-use Lirandzu\Core\Router;
-use Lirandzu\Core\View;
+use Lirandzu\\Controllers\\AdminController;
+use Lirandzu\\Controllers\\AuthController;
+use Lirandzu\\Controllers\\CustomerController;
+use Lirandzu\\Controllers\\ProviderController;
+use Lirandzu\\Controllers\\PublicController;
+use Lirandzu\\Core\\Router;
+use Lirandzu\\Core\\View;
 
 $router = new Router();
 $public = new PublicController();
