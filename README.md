@@ -1,59 +1,223 @@
-# LIRANDZU — LC CONSULTORIA
+Dompdf
+======
 
-Aplicação PHP 8.2+ para intermediar serviços de casamento e eventos. A LIRANDZU mantém a comunicação entre clientes e fornecedores; o cliente não cria conta e o fornecedor não recebe os contactos privados do cliente.
+[![Build Status](https://github.com/dompdf/dompdf/actions/workflows/test.yml/badge.svg)](https://github.com/dompdf/dompdf/actions/workflows/test.yml)
+[![PHP Versions Supported](https://poser.pugx.org/dompdf/dompdf/require/php)](https://packagist.org/packages/dompdf/dompdf)
+[![Latest Release](https://poser.pugx.org/dompdf/dompdf/v)](https://packagist.org/packages/dompdf/dompdf)
+[![Total Downloads](https://poser.pugx.org/dompdf/dompdf/downloads)](https://packagist.org/packages/dompdf/dompdf)
+[![License](https://poser.pugx.org/dompdf/dompdf/license)](https://packagist.org/packages/dompdf/dompdf)
+ 
+**Dompdf is an HTML to PDF converter**
 
-## Estado e cautelas
+At its heart, dompdf is (mostly) a [CSS 2.1](http://www.w3.org/TR/CSS2/) compliant
+HTML layout and rendering engine written in PHP. It is a style-driven renderer:
+it will download and read external stylesheets, inline style tags, and the style
+attributes of individual HTML elements. It also supports most presentational
+HTML attributes.
 
-Esta entrega contém o código inicial de aplicação, migrations e documentação; **não é uma instalação de produção pronta**. As migrations ainda não foram executadas na base gerida partilhada. Não foram criados utilizadores/dados de demonstração. A comissão e a taxa fixa começam desativadas até decisão comercial formal. E-mail requer SMTP; pagamentos são apenas registos manuais; não existe integração ativa de WhatsApp Business. Os textos legais são minutas para revisão por profissional habilitado.
+*This document applies to the latest stable code which may not reflect the current 
+release. For released code please
+[navigate to the appropriate tag](https://github.com/dompdf/dompdf/releases).*
 
-## Requisitos
+## Features
 
-PHP >= 8.2 com `pdo_mysql`, `mbstring` e `fileinfo`; Composer 2; MySQL 8 compatível. O Dockerfile usa PHP 8.3 Apache e instala `pdo_mysql`/`mbstring`.
+ * Handles most CSS 2.1 and a few CSS3 properties, including @import, @media &
+   @page rules
+ * Supports most presentational HTML 4.0 attributes
+ * Supports external stylesheets, either local or through http/ftp (via
+   fopen-wrappers)
+ * Supports complex tables, including row & column spans, separate & collapsed
+   border models, individual cell styling
+ * Image support (gif, png (8, 24 and 32 bit with alpha channel), bmp & jpeg)
+ * No dependencies on external PDF libraries, thanks to the R&OS PDF class
+ * Inline PHP support
+ * Basic SVG support (see "Limitations" below)
+ 
+## Requirements
 
-## XAMPP / desenvolvimento local
+ * PHP version 7.1 or higher
+ * DOM extension
+ * MBString extension
+ * php-font-lib
+ * php-svg-lib
+ * GD (for image processing)
+   * Additionally, the IMagick or GMagick extension improves image processing performance for certain image types
+ 
+Note that some required dependencies may have further dependencies.
 
-1. Instale PHP/Apache/MySQL do XAMPP e Composer. Crie uma base MySQL vazia, por exemplo `lirandzu`.
-2. Copie `.env.example` para `.env`; defina o nome da base, utilizador e palavra-passe. Gere `APP_KEY` com `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"` e guarde o resultado como segredo de ambiente. Em desenvolvimento local HTTP mantenha `SESSION_SECURE=false`; não reutilize essa configuração em HTTPS.
-3. Na raiz do projecto execute `composer install`.
-4. Configure um VirtualHost Apache com DocumentRoot apontado para a pasta `public/`, permita `.htaccess` (`AllowOverride All`) e active `mod_rewrite`. Não publique a raiz do repositório nem `app/`, `config/`, `database/`, `storage/` ou `.env`.
-5. Depois de confirmar a ligação à **base local vazia**, aplique as migrations com `php bin/migrate.php`.
-6. Crie o primeiro administrador de forma interactiva com `php bin/create-admin.php` ou use `/admin/cadastrar` com um `ADMIN_SETUP_TOKEN` aleatório de pelo menos 32 caracteres definido no `.env`. A página web de cadastro é desativada assim que existir uma conta administrativa. Guarde o token e a palavra-passe fora do código e não crie credenciais padrão.
+Visit the wiki for more information:
+https://github.com/dompdf/dompdf/wiki/Requirements
 
-Alternativa para desenvolvimento sem Apache (documentos servidos pelo PHP embutido): `php -S 127.0.0.1:3000 -t public public/index.php`. Os pedidos ao servidor embutido não são recomendados para produção.
+## About Fonts & Character Encoding
 
-## Docker
+PDF documents internally support the following fonts: Helvetica, Times-Roman,
+Courier, Zapf-Dingbats, & Symbol. These fonts only support Windows ANSI
+encoding. In order for a PDF to display characters that are not available in
+Windows ANSI, you must supply an external font. Dompdf will embed any referenced
+font in the PDF so long as it has been pre-loaded or is accessible to dompdf and
+reference in CSS @font-face rules. See the
+[font overview](https://github.com/dompdf/dompdf/wiki/About-Fonts-and-Character-Encoding)
+for more information on how to use fonts.
 
-Construa a imagem com `docker build -t lirandzu .`. Inicie-a informando as variáveis de ambiente em tempo de execução e o `PORT` (predefinido: 3000); não passe segredos na imagem. O container requer conexão a MySQL já acessível. Preserve os dados fora do container: a aplicação escreve uploads/registos no armazenamento local da instalação e o filesystem de containers pode ser temporário.
+The [DejaVu TrueType fonts](https://dejavu-fonts.github.io/) have been pre-installed
+to give dompdf decent Unicode character coverage by default. To use the DejaVu
+fonts reference the font in your stylesheet, e.g. `body { font-family: DejaVu
+Sans; }` (for DejaVu Sans). The following DejaVu 2.34 fonts are available:
+DejaVu Sans, DejaVu Serif, and DejaVu Sans Mono.
 
-## Base de dados e segurança
+## Easy Installation
 
-A migração é aditiva e versionada; reveja `database/migrations/` antes de a executar. O script `php bin/migrate.php` altera a base configurada, por isso não o execute contra a base gerida partilhada sem uma autorização e um plano de migração/backup. O primeiro administrador é criado pelo comando CLI; não há contas ou palavras-passe fixas. Os anexos privados devem permanecer fora do document root.
+### Install with composer
 
-Execute `composer check` e `composer test` para lint e os testes de roteamento sem base de dados. Estes testes não substituem os testes integrados com MySQL, fluxo ponta-a-ponta, segurança ou acessibilidade.
+To install with [Composer](https://getcomposer.org/), simply require the
+latest version of this package.
 
-## Configuração externa pendente
+```bash
+composer require dompdf/dompdf
+```
 
-- Definir `APP_KEY` como valor aleatório secreto e configurar `APP_URL`/HTTPS.
-- Configurar credenciais MySQL; no ambiente WebDev a aplicação espera a injecção `DATABASE_URL` pelo runtime.
-- Configurar SMTP e testar entrega antes de activar e-mail de recuperação/notificações.
-- Acordar e activar regras comerciais na área administrativa depois de validação interna.
-- Rever termos, política de privacidade, consentimentos, retenção e documentos com assessoria jurídica.
-- Não há processador de pagamentos nem integração WhatsApp ativa.
+Make sure that the autoload file from Composer is loaded.
 
+```php
+// somewhere early in your project's loading, require the Composer autoloader
+// see: http://getcomposer.org/doc/00-intro.md
+require 'vendor/autoload.php';
+```
 
-## Versão com identidade visual e seleção múltipla de categorias
+### Download and install
 
-**Executar / atualizar**
+Download a packaged archive of dompdf and extract it into the 
+directory where dompdf will reside
 
-1. `composer install --no-dev` (ou use a pasta `vendor/` incluída).
-2. Faça cópia de segurança da base de dados e execute `php bin/migrate.php` — aplica `002_multi_category_requests` (cria `customer_request_categories`, adiciona `request_assignments.category_id` e preenche os pedidos antigos).
-3. Reverter (se necessário): `php bin/rollback.php 002_multi_category_requests`. As categorias extra de pedidos feitos depois da migração deixam de ser registadas; a categoria principal mantém-se.
-4. Botão «Área profissional»: oculto por omissão. O acesso continua em `/login`. Para o mostrar, defina `SHOW_PROFESSIONAL_LINK=true` no `.env`.
+ * You can download stable copies of dompdf from
+   https://github.com/dompdf/dompdf/releases
+ * Or download a nightly (the latest, unreleased code) from
+   http://eclecticgeek.com/dompdf
 
-**Regras de distribuição**
+Use the packaged release autoloader to load dompdf, libraries,
+and helper functions in your PHP:
 
-- Um pedido do cliente é sempre um único pedido; as categorias escolhidas ficam em `customer_request_categories` (a primeira é a categoria principal em `customer_requests.category_id`).
-- O administrador só consegue encaminhar um pedido a fornecedores aprovados cuja categoria faz parte do pedido (validado no servidor). Cada atribuição guarda a categoria da tarefa (`request_assignments.category_id`).
-- O fornecedor vê apenas a categoria da sua tarefa. O cliente vê todas as categorias.
-- Há no máximo um negócio ativo por categoria do pedido; a comissão usa a categoria da tarefa (regras financeiras inalteradas). O pedido fica «confirmado» quando todas as categorias têm negócio.
-- Tipografia: Playfair Display (títulos) + Inter (texto), alojadas em `public/assets/fonts` (licença OFL).
+```php
+// include autoloader
+require_once 'dompdf/autoload.inc.php';
+```
+
+Note: packaged releases are named according using semantic
+versioning (_dompdf_MAJOR-MINOR-PATCH.zip_). So the 1.0.0 
+release would be dompdf_1-0-0.zip. Packaged releases include
+the dependency releases available at the time of release
+and are not necessarily updated to include updated dependencies.
+
+### Install with git
+
+From the command line, switch to the directory where dompdf will
+reside and run the following commands:
+
+```sh
+git clone https://github.com/dompdf/dompdf.git
+cd dompdf/lib
+
+git clone https://github.com/PhenX/php-font-lib.git php-font-lib
+cd php-font-lib
+git checkout 0.5.1
+cd ..
+
+git clone https://github.com/PhenX/php-svg-lib.git php-svg-lib
+cd php-svg-lib
+git checkout v0.3.2
+cd ..
+
+git clone https://github.com/sabberworm/PHP-CSS-Parser.git php-css-parser
+cd php-css-parser
+git checkout 8.1.0
+```
+
+Require dompdf and it's dependencies in your PHP.
+For details see the [autoloader in the utils project](https://github.com/dompdf/utils/blob/master/autoload.inc.php).
+
+## Framework Integration
+
+* For Symfony: [nucleos/dompdf-bundle](https://github.com/nucleos/NucleosDompdfBundle)
+* For Laravel: [barryvdh/laravel-dompdf](https://github.com/barryvdh/laravel-dompdf)
+* For Redaxo: [PdfOut](https://github.com/FriendsOfREDAXO/pdfout)
+
+## Quick Start
+
+Just pass your HTML in to dompdf and stream the output:
+
+```php
+// reference the Dompdf namespace
+use Dompdf\Dompdf;
+
+// instantiate and use the dompdf class
+$dompdf = new Dompdf();
+$dompdf->loadHtml('hello world');
+
+// (Optional) Setup the paper size and orientation
+$dompdf->setPaper('A4', 'landscape');
+
+// Render the HTML as PDF
+$dompdf->render();
+
+// Output the generated PDF to Browser
+$dompdf->stream();
+```
+
+### Setting Options
+
+Set options during dompdf instantiation:
+
+```php
+use Dompdf\Dompdf;
+use Dompdf\Options;
+
+$options = new Options();
+$options->set('defaultFont', 'Courier');
+$dompdf = new Dompdf($options);
+```
+
+or at run time
+
+```php
+use Dompdf\Dompdf;
+
+$dompdf = new Dompdf();
+$options = $dompdf->getOptions();
+$options->setDefaultFont('Courier');
+$dompdf->setOptions($options);
+```
+
+See [Dompdf\Options](src/Options.php) for a list of available options.
+
+### Resource Reference Requirements
+
+In order to protect potentially sensitive information Dompdf imposes 
+restrictions on files referenced from the local file system or the web. 
+
+Files accessed through web-based protocols have the following requirements:
+ * The Dompdf option "isRemoteEnabled" must be set to "true"
+ * PHP must either have the curl extension enabled or the 
+   allow_url_fopen setting set to true
+   
+Files accessed through the local file system have the following requirement:
+ * The file must fall within the path(s) specified for the Dompdf "chroot" option
+
+## Limitations (Known Issues)
+
+ * Table cells are not pageable, meaning a table row must fit on a single page: See https://github.com/dompdf/dompdf/issues/98
+ * Elements are rendered on the active page when they are parsed.
+ * Embedding "raw" SVG's (`<svg><path...></svg>`) isn't working yet: See https://github.com/dompdf/dompdf/issues/320  
+   Workaround: Either link to an external SVG file, or use a DataURI like this:
+     ```php
+     $html = '<img src="data:image/svg+xml;base64,' . base64_encode($svg) . '">';
+     ```
+ * Does not support CSS flexbox: See https://github.com/dompdf/dompdf/issues/971
+ * Does not support CSS Grid: See https://github.com/dompdf/dompdf/issues/2988
+ * A single Dompdf instance should not be used to render more than one HTML document
+   because persisted parsing and rendering artifacts can impact future renders.
+---
+
+[![Donate button](https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif)](http://goo.gl/DSvWf)
+
+*If you find this project useful, please consider making a donation.
+Any funds donated will be used to help further development on this project.)*
