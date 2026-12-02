@@ -1,0 +1,50 @@
+/* LIRANDZU — identidade visual: tipografia, gradiente de fundo e marca de água.
+   Carregado depois dos restantes estilos; sobrepõe apenas fundos e fontes. */
+
+/* ---------- Tipografia (fontes alojadas localmente, sem pedidos a terceiros) ---------- */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url('/assets/fonts/playfair-display-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url('/assets/fonts/playfair-display-latin-wght-italic.woff2') format('woff2')}
+
+:root{
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --gold-light:#E5B853;
+  --brand-gradient:
+    radial-gradient(900px 520px at 100% -4%,rgba(212,163,64,.20),transparent 62%),
+    radial-gradient(820px 560px at -6% 38%,rgba(107,29,56,.13),transparent 64%),
+    radial-gradient(760px 520px at 104% 82%,rgba(197,148,46,.13),transparent 62%),
+    linear-gradient(168deg,#FFF8F9 0%,#F8E9ED 46%,#F3DDE3 74%,#FBEFF1 100%);
+}
+html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+body{font-family:var(--sans);font-size:16px;line-height:1.65;font-feature-settings:'cv11','ss01';-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.page-title,.brand-name,.section-title,.step-title,.dashboard-head h1{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;line-height:1.15}
+h1,.page-title{font-weight:700;letter-spacing:-.02em}
+h3,h4{font-weight:600}
+.eyebrow,.section-kicker,.brand-sub,.badge,.portal-nav a,.main-nav a,.topbar,th,label,.button,button,input,select,textarea{font-family:var(--sans)}
+.eyebrow,.section-kicker,.brand-sub{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+.main-nav a,.portal-nav a{font-weight:500;letter-spacing:.01em}
+.button,button{font-weight:600;letter-spacing:.01em}
+label{font-weight:600;font-size:.92rem}
+.lead,.form-intro,.step-intro{font-size:1.06rem;line-height:1.7}
+small,.notice-muted{font-size:.86rem}
+th{font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.alert{font-weight:500}
+@media(max-width:700px){h1,.page-title{font-size:clamp(2rem,9vw,2.6rem)}}
+
+/* ---------- Fundo com gradiente + marca de água ---------- */
+body{background:var(--brand-gradient);background-color:#FFF8F9;background-repeat:no-repeat;background-size:cover;min-height:100vh;position:relative;isolation:isolate}
+/* Logótipo oficial (brand-mark.svg) como marca de água: não bloqueia cliques e fica atrás do conteúdo. */
+body::before{content:"";position:fixed;right:-8vmin;bottom:-8vmin;width:min(64vmin,560px);aspect-ratio:1/1;background:url('/assets/brand-mark.svg') center/contain no-repeat;opacity:.06;pointer-events:none;z-index:-1}
+@media(max-width:700px){body::before{width:78vmin;right:-16vmin;bottom:-10vmin;opacity:.05}}
+@media print{body{background:#fff}body::before{display:none}}
+
+/* Áreas que tinham fundo sólido deixam ver o gradiente; cartões e formulários continuam com superfícies claras. */
+.page-banner,.section-soft,.auth-shell,.form-shell,.dashboard-shell{background:transparent}
+.site-header{background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 rgba(107,29,56,.08)}
+.panel-card,.form-card,.stat-card,.provider-card,.service-card,.reference-box,.empty-state,.table-wrap{background-color:rgba(255,255,255,.96)}
+.topbar{background:linear-gradient(90deg,var(--wine-dark),var(--wine) 55%,var(--wine-dark))}
+.site-footer{background:linear-gradient(180deg,var(--wine-dark),#2d0d19)}
+.button-gold,.button-primary{background-image:linear-gradient(135deg,var(--wine),var(--wine-mid))}
+.button-gold{background-image:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));color:#2d0d19}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}

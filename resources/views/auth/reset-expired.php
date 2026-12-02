@@ -1,0 +1,1 @@
+<section class="auth-shell"><div class="container"><div class="form-card compact"><span class="eyebrow">Recuperação</span><h1>Link expirado.</h1><p class="form-intro">Por segurança, o link já não está válido ou foi usado. Pode pedir um novo.</p><a class="button button-primary" href="/recuperar-palavra-passe">Pedir outro link</a></div></div></section>

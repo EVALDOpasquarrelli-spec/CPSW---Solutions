@@ -1,0 +1,1 @@
+<section class="page-content"><div class="container"><div class="empty-state"><strong>Esta página não está disponível.</strong>Verifique o endereço ou regresse à página inicial.<p><a class="button button-primary" href="/">Voltar ao início</a></p></div></div></section>

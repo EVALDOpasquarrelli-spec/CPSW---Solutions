@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="150" y1="40" x2="1050" y2="760" gradientUnits="userSpaceOnUse"><stop stop-color="#3b1524"/><stop offset="1" stop-color="#a56855"/></linearGradient>
+    <linearGradient id="cloth" x1="468" y1="400" x2="736" y2="740" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8ed"/><stop offset="1" stop-color="#e9d9c5"/></linearGradient>
+    <linearGradient id="light" x1="600" y1="0" x2="600" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#f7d99a" stop-opacity=".65"/><stop offset="1" stop-color="#f7d99a" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v760H0z"/><path fill="url(#light)" d="M355 0h510v620H355z"/>
+  <path d="M440 348V140a160 160 0 0 1 320 0v208" stroke="#d9b98d" stroke-width="12" opacity=".8"/><path d="M470 350V155a130 130 0 0 1 260 0v195" stroke="#f3e2c6" stroke-width="5" opacity=".8"/>
+  <path d="M0 513c180-54 341-45 512 8 205 63 424 57 688-8v247H0z" fill="#39212a"/>
+  <path d="M443 421h314l-34 339H477z" fill="url(#cloth)"/><path d="M410 421h380l-24 68H434z" fill="#fffdf8"/><path d="M595 488v272" stroke="#c7a774" stroke-width="4" opacity=".7"/>
+  <ellipse cx="600" cy="420" rx="182" ry="25" fill="#fffdf8"/><circle cx="510" cy="404" r="26" fill="#f7ead6"/><circle cx="690" cy="404" r="26" fill="#f7ead6"/><path d="M506 431v59m188-59v59" stroke="#d4a340" stroke-width="5"/>
+  <path d="M540 386c20-45 39-47 57-5m2 0c15-52 43-59 64-8m-165 2c-8-45-33-58-51-19m219 18c18-40 42-42 57-8" stroke="#d6ba88" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="598" cy="373" r="16" fill="#f8ede1"/><circle cx="552" cy="379" r="12" fill="#b98d80"/><circle cx="648" cy="375" r="13" fill="#e8d5bb"/>
+  <g opacity=".8" stroke="#c59a69" stroke-width="4"><path d="M135 760V487m0 40c-49-20-60-53-46-76 31 10 47 34 46 76Zm0 77c40-39 76-42 92-18-22 31-51 40-92 18Zm0-144c27-41 61-51 81-32-15 35-41 50-81 32Z"/><path d="M1060 760V455m0 51c-42-22-52-51-37-72 29 10 42 32 37 72Zm0 90c34-36 66-37 81-17-19 28-44 36-81 17Zm0-141c23-37 53-45 70-28-14 31-36 44-70 28Z"/></g>
+</svg>
