@@ -25,7 +25,7 @@ function env_value(string $key, ?string $default = null): ?string {
                 $line = trim($line);
                 if ($line === '' || str_starts_with($line, '#') || !str_contains($line, '=')) continue;
                 [$name, $value] = explode('=', $line, 2);
-                $values[trim($name)] = trim(trim($value), "\\"'");
+                $values[trim($name)] = trim(trim($value), "\"'");
             }
         }
         $loaded = true;
@@ -38,7 +38,8 @@ date_default_timezone_set(env_value('APP_TIMEZONE', 'Africa/Maputo') ?? 'Africa/
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_name('lirandzu_session');
     session_set_cookie_params([
-        'lifetime' => 0, 'path' => '/', 'secure' => filter_var(env_value('SESSION_SECURE', 'false'), FILTER_VALIDATE_BOOL),
+        'lifetime' => 0, 'path' => '/',
+        'secure' => filter_var(env_value('SESSION_SECURE', 'false'), FILTER_VALIDATE_BOOL),
         'httponly' => true, 'samesite' => 'Lax',
     ]);
     session_start();
@@ -53,9 +54,14 @@ $router->get('/pedido', [$customer, 'requestForm']);
 $router->post('/pedido', [$customer, 'submitRequest']);
 $router->get('/acompanhar', [$customer, 'track']);
 $router->post('/acompanhar', [$customer, 'track']);
-$router->get('/saude', static function (): void { header('Content-Type: text/plain; charset=utf-8'); echo 'ok'; });
+$router->get('/saude', static function (): void {
+    header('Content-Type: text/plain; charset=utf-8');
+    echo 'ok';
+});
 
 $base = rtrim(parse_url(env_value('APP_URL', '') ?? '', PHP_URL_PATH) ?: '', '/');
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-if ($base !== '' && ($uri === $base || str_starts_with($uri, $base . '/'))) $uri = substr($uri, strlen($base)) ?: '/';
+if ($base !== '' && ($uri === $base || str_starts_with($uri, $base . '/'))) {
+    $uri = substr($uri, strlen($base)) ?: '/';
+}
 $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $uri);
