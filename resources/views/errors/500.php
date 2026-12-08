@@ -1,1 +1,0 @@
-<section class="page-content"><div class="container"><div class="empty-state"><strong>Não foi possível concluir esta ação.</strong><p><?= e($message ?? 'Tente novamente ou contacte a equipa LIRANDZU.') ?></p><a class="button button-primary" href="/">Voltar ao início</a></div></div></section>
