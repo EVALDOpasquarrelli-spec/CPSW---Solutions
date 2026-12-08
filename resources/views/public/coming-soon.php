@@ -1,0 +1,1 @@
+<section class="simple-page"><span class="eyebrow">LIRANDZU · LC CONSULTORIA</span><h1><?= htmlspecialchars($pageTitle ?? 'Em preparação', ENT_QUOTES, 'UTF-8') ?></h1><p><?= htmlspecialchars($message ?? '', ENT_QUOTES, 'UTF-8') ?></p><a class="button button-primary" href="<?= htmlspecialchars(app_url('/'), ENT_QUOTES, 'UTF-8') ?>">Voltar ao início</a></section>
